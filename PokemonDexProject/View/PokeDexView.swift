@@ -42,17 +42,35 @@ struct PokeDexView: View {
                     } //scroll view filtre
                     
                     
-                    
-                    
-                    ScrollView {
-                        LazyVStack {
-                            ForEach(vroom.pokemons) { pokemon in
-                                Button {
-                                    selectedPokemon = pokemon // c'est au clic on retient le pokémon touché
-                                } label: {
-                                    PokeDetailView(pokem: pokemon)
+                    if vroom.pokemons.isEmpty {
+                        VStack{
+                            Text("Aucun pokémon de ces types: ")
+                                .foregroundStyle(.white)
+                            ForEach(vroom.selectedTypes) { type in
+                                        Text(type.rawValue)
+                                            .font(.subheadline)
+                                            .bold()
+                                            .foregroundStyle(.white)
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 6)
+                                            .background(type.bgColor, in: RoundedRectangle(cornerRadius: 8))
+                                    }
+
+                        }//                        ContentUnavailableView("Aucun Pokémon", systemImage: "magnifyingglass", description: Text("Il n'existe aucun Pokémon avec ces types"))
+//                            .foregroundStyle(.white)
+//                        Spacer()
+                    } else {
+                        
+                        ScrollView {
+                            LazyVStack {
+                                ForEach(vroom.pokemons) { pokemon in
+                                    Button {
+                                        selectedPokemon = pokemon // c'est au clic on retient le pokémon touché
+                                    } label: {
+                                        PokeDetailView(pokem: pokemon)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
                             }
                         }
                     }

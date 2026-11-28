@@ -17,8 +17,7 @@ final class PokedexViewModel {
     // 1. présente les éléments observés par la vue pour leur affichage
     var pokemons: [Pokemon] = allPokemon
     
-    private var selectedTypes: [PokeType] = [] // encapsulation
-   
+    private(set) var selectedTypes: [PokeType] = [] // encapsulation   
     //private var selectedTypesSet: Set<PokemonType> = [] // Set : collection de valeur unique, sans ordre d'insertion
     
     // 2. méthodes de modification/traitement des données
@@ -47,9 +46,6 @@ final class PokedexViewModel {
         return selectedTypes.contains(type)
     }
     
-    func isColorSelected(color: PokeType){
-        
-    }
     
     /*
     // Mauvaise approche !
