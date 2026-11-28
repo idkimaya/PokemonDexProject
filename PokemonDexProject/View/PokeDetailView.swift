@@ -13,7 +13,7 @@ struct PokeDetailView: View {
     var body: some View {
         ZStack{
             RoundedRectangle(cornerRadius: (18))
-                .fill(pokem.types.first!.bgColor.opacity(0.6))
+                .fill(pokem.types.first!.bgColor.mix(with: .black, by: 0.2))
             
             
             

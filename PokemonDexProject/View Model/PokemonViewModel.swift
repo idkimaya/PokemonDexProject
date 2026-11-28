@@ -18,6 +18,7 @@ final class PokedexViewModel {
     var pokemons: [Pokemon] = allPokemon
     
     private var selectedTypes: [PokeType] = [] // encapsulation
+   
     //private var selectedTypesSet: Set<PokemonType> = [] // Set : collection de valeur unique, sans ordre d'insertion
     
     // 2. méthodes de modification/traitement des données
@@ -44,6 +45,10 @@ final class PokedexViewModel {
     
     func isTypeSelected(type: PokeType) -> Bool {
         return selectedTypes.contains(type)
+    }
+    
+    func isColorSelected(color: PokeType){
+        
     }
     
     /*
