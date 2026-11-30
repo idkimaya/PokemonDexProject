@@ -6,10 +6,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct PokeDexView: View {
     @State private var vroom = PokedexViewModel()
     @State private var selectedPokemon: Pokemon? = nil // c'est pour la sheet modal
+    @Query private var allpokemons : [PokemonModel]
     
     
     var body: some View {

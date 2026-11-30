@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct PokemonDexProjectApp: App {
@@ -13,5 +14,8 @@ struct PokemonDexProjectApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: PokemonModel.self)
+        //intéragire avec la bdd du tel
+        //tt le view vons avoir acce a container car on est dans main
     }
 }

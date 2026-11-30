@@ -1,0 +1,20 @@
+//
+//  AddPokemonView.swift
+//  PokemonDexProject
+//
+//  Created by apprenant84 on 30/11/2026.
+//
+
+import SwiftUI
+import SwiftData
+
+struct AddPokemonView: View {
+    @Query private var allmypokemon : [PokemonModel]
+    var body: some View {
+        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+    }
+}
+
+#Preview {
+    AddPokemonView()
+}
